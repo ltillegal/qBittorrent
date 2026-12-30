@@ -88,6 +88,12 @@
 	<string>${MACOSX_DEPLOYMENT_TARGET}.0</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<!-- M1 build: opt out of App Nap so macOS stops throttling timers and
+	     network callbacks while the window is unfocused. -->
+	<key>NSAppSleepDisabled</key>
+	<true/>
+	<key>NSDisableAutomaticTermination</key>
+	<true/>
 	<key>NSAppleScriptEnabled</key>
 	<string>YES</string>
 	<key>NSHumanReadableCopyright</key>

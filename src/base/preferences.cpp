@@ -440,7 +440,8 @@ void Preferences::setSplashScreenDisabled(const bool b)
 // Preventing from system suspend while active torrents are presented.
 bool Preferences::preventFromSuspendWhenDownloading() const
 {
-    return value(u"Preferences/General/PreventFromSuspendWhenDownloading"_s, false);
+    // M1 build: keep the machine awake while a torrent is downloading.
+    return value(u"Preferences/General/PreventFromSuspendWhenDownloading"_s, true);
 }
 
 void Preferences::setPreventFromSuspendWhenDownloading(const bool b)
@@ -453,7 +454,8 @@ void Preferences::setPreventFromSuspendWhenDownloading(const bool b)
 
 bool Preferences::preventFromSuspendWhenSeeding() const
 {
-    return value(u"Preferences/General/PreventFromSuspendWhenSeeding"_s, false);
+    // M1 build: same for seeding.
+    return value(u"Preferences/General/PreventFromSuspendWhenSeeding"_s, true);
 }
 
 void Preferences::setPreventFromSuspendWhenSeeding(const bool b)

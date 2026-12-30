@@ -125,7 +125,9 @@ namespace
 #define SETTINGS_KEY(name) u"GUI/" name
 #define EXECUTIONLOG_SETTINGS_KEY(name) (SETTINGS_KEY(u"Log/"_s) name)
 
-    const std::chrono::seconds PREVENT_SUSPEND_INTERVAL {60};
+    // M1 build: upstream re-checks every 60 s, so the IOPMAssertion can lag a
+    // minute behind a torrent starting. 5 s only walks the torrent list.
+    const std::chrono::seconds PREVENT_SUSPEND_INTERVAL {5};
 
 #if defined(Q_OS_WIN)
 #if defined(Q_PROCESSOR_X86_64)
